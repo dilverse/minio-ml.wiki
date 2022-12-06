@@ -69,11 +69,10 @@ docker-compose up
 ```
 
 2. Add dependency JARS required
-
-Enter the spark-iceberg container that is running 
-```
-docker exec -it spark-iceberg bash
-```
+   Enter the spark-iceberg container that is running 
+   ```
+   docker exec -it spark-iceberg bash
+   ```
 
 we will need 3 jars in order to successfully write data/read data to S3(Minio)
 
