@@ -1,4 +1,4 @@
-Save the yaml below into a file named docker-compose.yml
+1. Save the yaml below into a file named docker-compose.yml
 
 ```
 version: "3"
@@ -61,3 +61,25 @@ services:
       - rest:rest
       - minio:minio
 ```
+
+3. start the docker compose
+
+```
+docker-compose up
+```
+
+2. Add dependency JARS required
+
+Enter the spark-iceberg container that is running 
+```
+docker exec -it spark-iceberg bash
+```
+
+we will need 3 jars in order to successfully write data/read data to S3(Minio)
+
+```
+wget https://repo1.maven.org/maven2/com/amazonaws/aws-java-sdk-bundle/1.12.172/aws-java-sdk-bundle-1.12.172.jar
+wget https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-aws/3.3.2/hadoop-aws-3.3.2.jar
+wget https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-common/3.3.2/hadoop-common-3.3.2.jar
+```
+
