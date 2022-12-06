@@ -103,3 +103,28 @@ services:
 4. Go to browser http://localhost:8888 
 
 5. Launch `Iceberg - Getting Started.ipynb` and make sure all the cells are executed without any error
+
+6. Go to Minio Console (http://localhost:9000) and make sure `warehouse` bucket has data in it
+    
+   
+<img width="419" alt="image" src="https://user-images.githubusercontent.com/109769432/206002353-d6a40fa6-d69d-4d8d-8220-b5beafbce836.png">
+
+7. Launch Dremio (http://localhost:9047) and create a new user
+
+8. Add new data-source select Amazon S3
+
+<img width="623" alt="image" src="https://user-images.githubusercontent.com/109769432/206002810-145bfeff-4cf7-4d5c-bf3a-11f133aa7809.png">
+
+ * provide `AWS Access Key` and `AWS Access Secret` disable `Encrypt connection`
+ * Add bucket `warehouse`
+ * Go to `Advanced Options`
+   * check `Enable compatibility mode`
+   * Add following properties
+     ```
+      fs.s3a.path.style.access: true
+      fs.s3a.endpoint: minio:9000
+     ```
+   * Under `Allowlisted buckets` add bucket `warehouse`
+ * Click `Save`
+
+
