@@ -69,6 +69,7 @@ docker-compose up
 ```
 
 2. Add dependency JARS required
+
    Enter the spark-iceberg container that is running 
    ```
    docker exec -it spark-iceberg bash
