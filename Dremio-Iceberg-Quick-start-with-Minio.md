@@ -1,4 +1,4 @@
-1. Save the yaml below into a file named docker-compose.yml
+1. Save the yaml below into a file named docker-compose.yml (this is based on YAML file from [official Iceberg page](https://iceberg.apache.org/spark-quickstart/))
 
 ```
 version: "3"
