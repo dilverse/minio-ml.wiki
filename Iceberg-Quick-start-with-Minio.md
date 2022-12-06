@@ -1,6 +1,6 @@
-save the yaml below into a file named docker-compose.yml
+Save the yaml below into a file named docker-compose.yml
 
-`version: "3"
+version: "3"
 
 services:
   spark-iceberg:
@@ -58,4 +58,4 @@ services:
       - minio
     links:
       - rest:rest
-      - minio:minio`
+      - minio:minio
