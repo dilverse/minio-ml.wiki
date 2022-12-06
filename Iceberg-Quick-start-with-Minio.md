@@ -47,6 +47,23 @@ services:
       - 9001:9001
       - 9000:9000
     command: ["server", "/data", "--console-address", ":9001"]
+  mc:
+    depends_on:
+      - minio
+    image: minio/mc
+    container_name: mc
+    environment:
+      - AWS_ACCESS_KEY_ID=admin
+      - AWS_SECRET_ACCESS_KEY=password
+      - AWS_REGION=us-east-1
+    entrypoint: >
+      /bin/sh -c "
+      until (/usr/bin/mc config host add minio http://minio:9000 admin password) do echo '...waiting...' && sleep 1; done;
+      /usr/bin/mc rm -r --force minio/warehouse;
+      /usr/bin/mc mb minio/warehouse;
+      /usr/bin/mc policy set public minio/warehouse;
+      exit 0;
+      "
   dremio:
     image: dremio/dremio-oss
     container_name: dremio
@@ -62,24 +79,27 @@ services:
       - minio:minio
 ```
 
-3. start the docker compose
+2. start the docker compose
 
-```
-docker-compose up
-```
+   `
+   docker-compose up
+   `
 
-2. Add dependency JARS required
+3. Add dependency JARS required
 
    Enter the spark-iceberg container that is running 
-   ```
+   `
    docker exec -it spark-iceberg bash
+   `
+
+   we will need 3 jars in order to successfully write data/read data to S3(Minio)
+
+   ```
+   wget https://repo1.maven.org/maven2/com/amazonaws/aws-java-sdk-bundle/1.12.172/aws-java-sdk-bundle-1.12.172.jar
+   wget https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-aws/3.3.2/hadoop-aws-3.3.2.jar
+   wget https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-common/3.3.2/hadoop-common-3.3.2.jar
    ```
 
-we will need 3 jars in order to successfully write data/read data to S3(Minio)
+4. Go to browser http://localhost:8888 
 
-```
-wget https://repo1.maven.org/maven2/com/amazonaws/aws-java-sdk-bundle/1.12.172/aws-java-sdk-bundle-1.12.172.jar
-wget https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-aws/3.3.2/hadoop-aws-3.3.2.jar
-wget https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-common/3.3.2/hadoop-common-3.3.2.jar
-```
-
+5. Launch `Iceberg - Getting Started.ipynb` and make sure all the cells are executed without any error
