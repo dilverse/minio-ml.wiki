@@ -1,5 +1,6 @@
 Save the yaml below into a file named docker-compose.yml
 
+```
 version: "3"
 
 services:
@@ -59,3 +60,4 @@ services:
     links:
       - rest:rest
       - minio:minio
+```
